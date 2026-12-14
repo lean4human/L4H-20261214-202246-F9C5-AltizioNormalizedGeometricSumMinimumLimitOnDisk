@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $B=\\{z\\in\\mathbb{C}:|z-2|\\le 1\\}$ be the closed disk.",
+      "id": "closed-disk",
+      "lean_fragment": "{z : ℂ | ‖z - 2‖ ≤ 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$ and $z\\in\\mathbb{C}$",
+      "id": "positive-lengths",
+      "lean_fragment": "  ∃ m : ℕ → ℝ,\n    (∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "write $G_n(z)=\\sum_{k=0}^{n-1}z^k=1+z+\\cdots+z^{n-1}$, denoted $(z)_n$ in the paper. In particular, $G_n(1)=n$.",
+      "id": "geometric-sum",
+      "lean_fragment": "∑ k ∈ Finset.range n, z ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On $B$ we have $|z|\\ge 1$, so the normalized sum $G_n(z)/z$ is well defined and continuous.",
+      "id": "normalized-modulus",
+      "lean_fragment": "fun z : ℂ => ‖(∑ k ∈ Finset.range n, z ^ k) / z‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its modulus attains a minimum on $B$.",
+      "id": "attained-minimum",
+      "lean_fragment": "      IsLeast\n        ((fun z : ℂ => ‖(∑ k ∈ Finset.range n, z ^ k) / z‖) ''\n          {z : ℂ | ‖z - 2‖ ≤ 1})\n        (m n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following limit hold?\n$$\n\\lim_{n\\to\\infty}\\min_{z\\in B}\\left|\\frac{\\sum_{k=0}^{n-1}z^k}{z}\\right|=2\\pi\n$$",
+      "id": "limit",
+      "lean_fragment": "    Filter.Tendsto m Filter.atTop (nhds (2 * Real.pi))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e98d3c3b5287c820d398d89299f22bda64df95d1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition specifies an attained minimum over the whole closed disk for every positive length and states that the resulting real sequence tends to twice pi.",
+      "credit": "David Altizio suggested the limit of twice pi on the basis of numerical evidence in Remark 4 of Zeros of Stern polynomials in the complex plane.",
+      "motivation": "Altizio studies geometric sums on a disk that contains no zeros of Stern polynomials. The question asks for the limiting value of the smallest modulus after dividing the geometric sum by its complex argument.",
+      "statement": "Does the following limit hold?\n$$\n\\lim_{n\\to\\infty}\\min_{z\\in B}\\left|\\frac{\\sum_{k=0}^{n-1}z^k}{z}\\right|=2\\pi\n$$",
+      "title": "Altizio’s question on the limit of the minimum modulus of normalized geometric sums"
+    },
+    "zh": {
+      "contribution": "登记的 Lean 命题要求对每个正整数项数取整个闭圆盘上的实际最小模，并陈述所得实数序列收敛到两倍圆周率。",
+      "credit": "David Altizio 在《复平面上 Stern 多项式的零点》的注四中，根据数值证据提出极限为两倍圆周率。",
+      "motivation": "Altizio 在排除 Stern 多项式零点的圆盘上研究几何和的估计。这个问题询问几何和除以自变量后，在整个圆盘上取得的最小模随项数增长趋于何值。",
+      "statement": "下列极限是否成立？\n$$\n\\lim_{n\\to\\infty}\\min_{z\\in B}\\left|\\frac{\\sum_{k=0}^{n-1}z^k}{z}\\right|=2\\pi\n$$",
+      "title": "Altizio 关于归一化几何和最小模极限的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-202246-F9C5-AltizioNormalizedGeometricSumMinimumLimitOnDisk",
+  "review_scope": {
+    "boundary_cases": "z = 1 与 z = 3 均在边界。z = 1 给出归一化模 n，z = 3 在 n = 1 时给出最小模 1/3。最小值条件从 n = 1 开始。",
+    "correspondence": {
+      "conclusion": "存在实数序列 m，每个正自然数位置的 m(n) 是上述模函数在 B 上取到的最小值，并且 m 沿自然数的 atTop 收敛到 2π。",
+      "correspondence": "IsLeast 将取值见证和对 B 上所有值的下界性质合在一起。每个 n > 0 的最小值唯一，因而存在量化的 m 在正索引上就是原式的最小值序列。m(0) 可任取，修改这个单独的值保持 atTop 极限。",
+      "definitions": "第 2 节定义正整数项数的多项式 (z)ₙ = 1 + z + ⋯ + zⁿ⁻¹，并指定 (1)ₙ = n。第 3 节定义闭圆盘 B = {z ∈ ℂ ∣ |z − 2| ≤ 1}。冻结目标用 Finset.range n、复数集合和复数范数表达这些定义。https://arxiv.org/pdf/2511.03847v1#page=4 https://arxiv.org/pdf/2511.03847v1#page=9",
+      "hypotheses": "对每个正自然数 n，最小值的候选来自同一个固定闭圆盘上的全部复数 z。三角不等式给出 1 ≤ |z| ≤ 3，故分母处处非零，连续的实值模函数在非空紧集 B 上取到最小值。",
+      "reviewer": "site-review-RHAeM_vSAzU9zzgAa-hWlrGucciC9-SwZxzi_lsMBxU",
+      "scope": "审核对象是题号 L4H-20261214-202246-F9C5-AltizioNormalizedGeometricSumMinimumLimitOnDisk 的冻结修订 1。原文、登记、Target 和随附实现均按固定快照作静态核对。归功以 Altizio 对极限的数值提示为据。https://arxiv.org/pdf/2511.03847v1#page=20",
+      "source_statement": "David Altizio 在《Zeros of Stern polynomials in the complex plane》第一版第 4.3 节 Remark 4 的第二句报告数值证据，暗示闭圆盘上归一化几何和的最小模随项数趋于无穷而趋于 2π。冻结 README 第 5 至 8 行把这句话写成一个极限问题。印刷页和 PDF 页均为第 20 页。https://arxiv.org/pdf/2511.03847v1#page=20"
+    },
+    "dependencies": "冻结 Target 导入 Mathlib，使用有限和、复数范数、集合像、IsLeast 与 Filter.Tendsto。对应论证用到实有限维空间中闭有界集的紧性和连续函数的最值定理。随附 Trureturing 定理及其 Reg、Blueprint 对应 Remark 3(2) 的未归一化下界。",
+    "domains": "项数遍历正自然数，变量遍历闭圆盘内及边界上的复数。幂、求和与除法在复数中进行，取模后的值、最小值与极限在实数中。",
+    "nonvacuity": "圆盘含中心 2 及边界点 1 和 3。每个正项数的归一化模函数在 B 上的像集非空且含有最小值。",
+    "preparer": "site-publication-e98d3c3b5287c820d398d89299f22bda64df95d1",
+    "reviewer": "site-review-RHAeM_vSAzU9zzgAa-hWlrGucciC9-SwZxzi_lsMBxU",
+    "source_sha256": "6bd901ee078eee8dc3f53d519da4c01cc0f2890633de50e69cde3b26ea9c7d50",
+    "target_digest": "788910a6e71b6e590dea4628dc20d4056a9d04ce2585bbb7124630352fe1d45a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David Altizio"
+    ],
+    "locator": "Section 4.3, Remark 4, printed and PDF p. 20, sentence on the numerical evidence for a limit.",
+    "path": "README.md",
+    "prior_credit": "David Altizio suggested this limit on the basis of numerical evidence.",
+    "revision": "e98d3c3b5287c820d398d89299f22bda64df95d1",
+    "sha256": "6bd901ee078eee8dc3f53d519da4c01cc0f2890633de50e69cde3b26ea9c7d50"
+  },
+  "source_digest": "6bd901ee078eee8dc3f53d519da4c01cc0f2890633de50e69cde3b26ea9c7d50",
+  "sources": {
+    "README.md": {
+      "sha256": "6bd901ee078eee8dc3f53d519da4c01cc0f2890633de50e69cde3b26ea9c7d50"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∃ m : ℕ → ℝ,\n    (∀ n : ℕ, 0 < n →\n      IsLeast\n        ((fun z : ℂ => ‖(∑ k ∈ Finset.range n, z ^ k) / z‖) ''\n          {z : ℂ | ‖z - 2‖ ≤ 1})\n        (m n)) ∧\n    Filter.Tendsto m Filter.atTop (nhds (2 * Real.pi))\n",
+    "state": "preparing",
+    "target_digest": "788910a6e71b6e590dea4628dc20d4056a9d04ce2585bbb7124630352fe1d45a"
+  },
+  "target_id": "proposition"
+}
