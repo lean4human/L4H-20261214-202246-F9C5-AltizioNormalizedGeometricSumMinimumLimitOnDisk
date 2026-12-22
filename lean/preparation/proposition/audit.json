@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "当 ‖z − 2‖ = 1 时仍属于 B，特别是 z = 1 和 z = 3。取 z = 0 得到 ‖z − 2‖ = 2，处于圆盘外。",
+      "clause": "closed-disk",
+      "conclusion": "对每个 n，Lean 与原题在相同的集合 B 上比较归一化模。",
+      "definitions": "复数的 dist(z, 2) = ‖z − 2‖，故该集合恰为中心 2、半径 1 的闭圆盘。",
+      "dependencies": "用复数范数与欧氏距离的一致性解释集合构造。",
+      "hypotheses": "唯一的空间限制是 ‖z − 2‖ ≤ 1，复数常量 2 位于实轴上。",
+      "nonvacuity": "z = 2 满足 ‖z − 2‖ = 0，故 B 非空。",
+      "quantifiers": "集合构造中的 z 遍历 ℂ。每个正项数的最小值都在这个集合的像上取。",
+      "scope_and_credit": "README 第 16 行首句与 Target 第 10 行的集合构造逐字命中。B 的定义见 Altizio 第 3 节 Theorem 5 后。https://arxiv.org/pdf/2511.03847v1#page=9",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 1 受最小值条件约束。n = 0 处可填任意实数，因为 atTop 的每个充分大的索引均为正。",
+      "clause": "positive-lengths",
+      "conclusion": "原题的正项数序列可以扩成 Lean 的 m。两个这样的扩张在所有正索引上相等。",
+      "definitions": "满足 0 < n 的自然数对应原文正整数；m 的值域是实数，符合复数模的值域。",
+      "dependencies": "使用自然数的严格序、函数类型以及 atTop 对有限初始段的独立性。",
+      "hypotheses": "对每个 n 独立检查最小值。取值点可以随 n 变化。",
+      "nonvacuity": "n = 1 有有限和 1，最小化的是 B 上的 1/|z|。该函数在 z = 3 处达到 1/3。",
+      "quantifiers": "存在一个函数 m : ℕ → ℝ，对任意自然数 n，若 0 < n，则 m(n) 满足该项数的最小值条件。z 的全域 ℂ 由被求值的函数给出，最小化的 z 另受 B 限制。",
+      "scope_and_credit": "README 第 16 行的正整数限定和 Target 第 6 至 7 行逐字命中。Altizio 在第 2 节把 (z)ₙ 定义在正整数 n 上。https://arxiv.org/pdf/2511.03847v1#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 1 时仅有常数项 z⁰ = 1。z = 1 既是合法取值点也是 B 上的边界点。",
+      "clause": "geometric-sum",
+      "conclusion": "求和在每个 z 上给出论文所记的 (z)ₙ，并在 z = 1 处直接得到 n 个 1 的和。",
+      "definitions": "Finset.range n 的元素恰是 0 至 n − 1，故 Lean 有限和等于 1 + z + ⋯ + zⁿ⁻¹。",
+      "dependencies": "使用 BigOperators、Finset.range、复数加法和自然数幂。",
+      "hypotheses": "表达式在全部 ℂ 上为多项式。商式 (zⁿ − 1)/(z − 1) 在 z ≠ 1 时可由几何和恒等式得到。",
+      "nonvacuity": "取 n = 2、z = 2，有限和为 1 + 2 = 3。",
+      "quantifiers": "任给正自然数 n 和复数 z，求和变量 k 遍历满足 0 ≤ k < n 的自然数。",
+      "scope_and_credit": "README 第 16 行的几何和定义与 Target 第 9 行的求和子表达式逐字命中。包括 z = 1 在内的约定来自 Altizio 第 2 节。https://arxiv.org/pdf/2511.03847v1#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "z = 1 处该值为 n。圆盘的其余边界点同样满足 |z| ≥ 1。",
+      "clause": "normalized-modulus",
+      "conclusion": "用多项式的连续性、在非零点的除法连续性以及范数连续性，得到 B 上待最小化的连续实值函数。圆盘条件已经保证 README 所说的分母性质。",
+      "definitions": "复数除法先将 Gₙ(z) 除以 z，外层复数范数给出实值 |Gₙ(z)/z| = |Gₙ(z)|/|z|。",
+      "dependencies": "用复数范数的乘除法公式、三角不等式和连续函数的复合。",
+      "hypotheses": "由 2 = |2| ≤ |z| + |z − 2| ≤ |z| + 1 得 |z| ≥ 1，故 z 在 B 上处处非零。",
+      "nonvacuity": "在 n = 2、z = 2 时，归一化模为 3/2。",
+      "quantifiers": "固定正项数 n，对每个 z ∈ B 计算同一个函数 ‖Gₙ(z)/z‖。",
+      "scope_and_credit": "README 第 16 行的归一化句与 Target 第 9 行的函数逐字命中。Altizio 在 Remark 4 的数值证据句中对 (z)ₙ/z 取模。https://arxiv.org/pdf/2511.03847v1#page=20",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取得最小值的点可以位于边界，也可以有多个。IsLeast 唯一确定的是实数最小值。",
+      "clause": "attained-minimum",
+      "conclusion": "实数最值定理给出 Sₙ 的最小元。如果 a 与 b 都是最小元，则 a ≤ b 且 b ≤ a，因此 a = b。此唯一性固定 m 的每个正索引。",
+      "definitions": "记 Sₙ 为归一化模函数在 B 上的像。IsLeast Sₙ (m n) 同时表达 m(n) ∈ Sₙ 和 m(n) 是 Sₙ 的下界。",
+      "dependencies": "使用集合像的成员关系、实数序的反对称性、复平面中的紧性和连续函数的最值定理。",
+      "hypotheses": "B 是 ℂ 中非空闭有界集，因此紧。归一化模函数在 B 上连续，所以 Sₙ 为非空紧实数集。",
+      "nonvacuity": "n = 1 时 |z| ≤ 3，取 z = 3 达到等号，因此像集的最小元是 1/3。",
+      "quantifiers": "对每个 n > 0，存在 zₙ ∈ B 使 m(n) = |Gₙ(zₙ)/zₙ|，并且对每个 z ∈ B 都有 m(n) ≤ |Gₙ(z)/z|。",
+      "scope_and_credit": "README 第 16 行末句与 Target 第 8 至 11 行逐字命中，形式化了 Altizio 所写的 min。https://arxiv.org/pdf/2511.03847v1#page=20",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "可将每个收敛阈值 N 提高到 max(N, 1)，从而覆盖原文的正索引约定。",
+      "clause": "limit",
+      "conclusion": "若原极限成立，取正索引上的唯一最小值并在零处任意赋值，即得 Lean 的见证。若 Lean 命题成立，m 在所有正索引上等于原最小值序列，Tendsto 就给出原极限。量化次序是每个 n 先取全盘最小值，随后对最小值序列取极限。",
+      "definitions": "Filter.atTop 是自然数沿尾段趋于无穷的滤子，nhds (2 * Real.pi) 是实数 2π 的邻域滤子。",
+      "dependencies": "使用实数度量下的 Tendsto 判据和自然数 atTop 的尾段描述。",
+      "hypotheses": "合取的另一项把每个正索引的 m(n) 固定为该项数在 B 上的最小模。",
+      "nonvacuity": "任意阈值之后仍有正整数索引，每个索引都有真实的最小值。收敛条件约束这一整段序列。",
+      "quantifiers": "Tendsto 在这里等价于对每个 ε > 0，存在自然数 N，使每个 n ≥ N 都满足 |m(n) − 2π| < ε。",
+      "scope_and_credit": "README 第 5 至 8 行的题问与 Target 第 12 行逐字命中。极限常数、趋向和取最小值的顺序均来自 Altizio 的 Remark 4 第二句，其原文将这一结论作为数值证据所提示的极限。https://arxiv.org/pdf/2511.03847v1#page=20",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7070ecc341028e9f1ff45952912f56228dbf7639b205e018882140ad4346064d",
+  "repository": "lean4human/L4H-20261214-202246-F9C5-AltizioNormalizedGeometricSumMinimumLimitOnDisk",
+  "reviewer_operation": "site-review-RHAeM_vSAzU9zzgAa-hWlrGucciC9-SwZxzi_lsMBxU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "管理登记、冻结审查坐标和上级汇总一致指向永久题号 L4H-20261214-202246-F9C5-AltizioNormalizedGeometricSumMinimumLimitOnDisk、修订 1 与提交 e98d3c3b5287c820d398d89299f22bda64df95d1。冻结 README 第 1、5 至 8、12、16 行分别与登记的英文标题、题面、出处、定义和假设逐字一致。登记的中文题面保留同一个极限公式、闭圆盘和正整数项数。冻结 Target 与登记 leanStatement 解码后的 UTF-8 文本逐字节相等，含末尾换行，其 SHA-256 与审查坐标一致。\n\n固定论文的 SHA-256 与来源 identity.json 一致。原始 PDF 首页和作者元数据均署名 David Altizio。核对第 20 页 Remark 4 的排版后，按数学记号转录的完整来源句是 “However, numerical evidence suggests that the value min_{z∈B} |(z)_n/z| approaches 2π as n → ∞.” 原文有商外的模号，变量 z 在整个 B 上取值。第 4 页 §2 的正整数定义给出从 k = 0 到 n − 1 的和及 (1)ₙ = n。第 9 页 §3 在 Theorem 5 后定义 B，含等号。登记的三项参考文献依次定位该句、几何和与闭圆盘。proposers、targetRegistration.authors 和 priorCredit 均将极限的数值提示归给 Altizio，时间落在 2025 年第一版。https://arxiv.org/pdf/2511.03847v1#page=1 https://arxiv.org/pdf/2511.03847v1#page=4 https://arxiv.org/pdf/2511.03847v1#page=9 https://arxiv.org/pdf/2511.03847v1#page=20\n\nRemark 4 另有关于 |(z)ₙ| ≥ n|z| 的项数分类，末句的 n = 5、6、7 对应这个不等式。Proposition 8 给出其中 n = 5、6 两个情形。第 19 页 Remark 3(2) 猜想的是每个正项数和每个 z ∈ B 上的未归一化下界 min(n, 2π) ≤ |(z)ₙ|。来源快照提交 6f15197a76bdfa4c5c7527834a3473a82aabbc8c 所列的 dossier、Lean 实现、Reg、Blueprint、Library 五件资料均与其 SHA-256 及 Git blob 摘要相符。proof.lean 第 38 至 40 行的 claim 和第 699 至 708 行的 result 就这条未归一化下界全称量化 n 和 z。Reg 的读取量为 min(n, 2π)，Blueprint 的 proved 和 std3 记载指向同一声明。仅将该不等式除以 |z| 并利用 1 ≤ |z| ≤ 3，直接得到的统一下界是 min(n, 2π)/3，极限还要求配套的渐近上下界。Library 另将 AltizioGeometricSumDisk.result 记在项数分类下。就所给文件而言，归一化极限的归功依据是 Altizio 的数值提示，审核结论评定冻结陈述的来源忠实性。https://arxiv.org/pdf/2511.03847v1#page=19 https://arxiv.org/pdf/2511.03847v1#page=20\n\n格式按指定 Ateş 样例及其 brief 引用的 Daugherty 猜想 6.2 实际接收件核对。Daugherty 的 response.json 记录 HTTP 200，after.json 状态为 submitted，disclosure.json 记录 accepted。将该 request.json 去掉 agentDisclosure 后按键排序并紧凑编码为 UTF-8 JSON，所得 SHA-256 与披露回执的 requestDigest 一致。本件采用同一字段结构和类型，两个语种各用 motivation、credit、contribution 纯文本，以 supported 和 matches 记录审计结论，并将每条引文与冻结文件逐字对照。",
+  "source_digest": "6bd901ee078eee8dc3f53d519da4c01cc0f2890633de50e69cde3b26ea9c7d50",
+  "target_id": "proposition"
+}
